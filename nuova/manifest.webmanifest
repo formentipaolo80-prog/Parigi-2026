@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "Parigi 2026 · Avventura aggiornata",
+  "short_name": "Parigi 2026 nuova",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fcf8ef",
+  "theme_color": "#fcf8ee",
+  "description": "Nuova installazione indipendente (versione 13): guida, 19 tappe cooperative, senza glutine, trasporti e biglietti privati.",
+  "lang": "it",
+  "icons": [
+    {
+      "src": "icona-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icona-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
