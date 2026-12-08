@@ -78,6 +78,11 @@
 .recap-postcards .choice-card{min-height:0}
 .recap-postcards .choice-correct{border-color:#5aaa80;outline:2px solid #a9dec0}
 @media(max-width:640px){.mission-jump{grid-template-columns:1fr;padding:14px}.jump-actions{grid-column:1}.jump-actions .btn{flex:1;min-width:140px}.recap-postcards .choice-grid{grid-template-columns:1fr}}
+.reset-one-btn{background:#fff3e4;border:1.5px solid #dfa464;color:#714c26;font-weight:850}
+.reset-one-btn:hover{background:#ffe5c7}
+.reset-game-btn{background:#fff7f9;border-color:#eaa4b6;color:#74384f}
+.reset-game-btn:hover{background:#ffe8ee}
+@media(max-width:640px){.reset-one-btn{width:100%;margin-top:4px}.reset-game-btn{width:100%;text-align:center}}
 </style></head>
 <body><header class="top"><div class="container top-inner"><a href="#" class="brand" id="brand"><span class="brand-badge">✦</span> PARIGI IN FAMIGLIA</a><nav class="nav" id="desktop-nav"></nav><a class="transport-shortcut" href="trasporti.html">🚇 Trasporti</a><span style="font-size:1.5rem">🗼</span></div></header>
 <section class="hero"><a class="metro-floating" href="trasporti.html">🚇 Trasporti</a><div class="container hero-inner"><div class="hero-copy"><span class="tag">26–30 dicembre 2026 · 2 adulti + 10 e 13 anni</span><h1>La nostra avventura <span style="color:#e86e89">a Parigi!</span></h1><p>Un viaggio da vivere, leggere e giocare insieme. Con tutti i tragitti, il senza glutine e un tesoro da scoprire.</p><div class="hero-pills"><span class="pill">📍 Montmartre</span><span class="pill">🚆 Gare de Lyon 13:22</span><span class="pill">🧩 Caccia in squadra</span><span class="pill release-pill">🆕 NUOVA APP · VERSIONE 13</span><button type="button" class="pill refresh-pill" data-update-app>🔄 Aggiorna app</button></div></div>
@@ -124,13 +129,14 @@ function renderHunt(){
  const prev=i>0&&canOpen(i-1)?`<button class="btn outline" data-mission="${i-1}">← Torna alla tappa ${i}</button>`:'';
  const next=i<N-1&&canOpen(i+1)?`<button class="btn mango" data-mission="${i+1}">Tappa ${i+2} →</button>`:'';
  const visited=DATA.missions.map((x,j)=>({x,j})).filter(({j})=>canOpen(j));
- const picker=`<section class="mission-jump card noprint" data-mission-top><div><strong>↩️ Rivedi le tappe già raggiunte</strong><small>Le tappe con ✓ sono completate. Puoi riaprirle quando vuoi, senza azzerare il gioco.</small></div><label class="jump-label">Scegli una tappa <select data-mission-select aria-label="Scegli una missione già raggiunta">${visited.map(({x,j})=>`<option value="${j}" ${j===i?'selected':''}>${j+1}. ${E(x.title)} ${state.clues?.[j]?'✓':''}</option>`).join('')}</select></label><div class="jump-actions">${prev}${next}</div></section>`;
+ const resetThis=solved||Object.values(state.done?.[i]||{}).some(Boolean)||!!state.notes?.[i]||!!state.hints?.[i]||!!state.tries?.[i];
+ const picker=`<section class="mission-jump card noprint" data-mission-top><div><strong>↩️ Rivedi le tappe già raggiunte</strong><small>Le tappe con ✓ sono completate. Puoi riaprirle o annullare una prova fatta per sbaglio.</small></div><label class="jump-label">Scegli una tappa <select data-mission-select aria-label="Scegli una missione già raggiunta">${visited.map(({x,j})=>`<option value="${j}" ${j===i?'selected':''}>${j+1}. ${E(x.title)} ${state.clues?.[j]?'✓':''}</option>`).join('')}</select></label><div class="jump-actions">${prev}${next}${resetThis?`<button type="button" class="btn reset-one-btn" data-reset-mission="${i}">↩️ Annulla completamento / Rifai questa tappa</button>`:''}</div></section>`;
  const hint=state.hints?.[i]?`<p class="hint-message"><b>💡 Come ragionare:</b> ${E(m.gentleHint)}</p>`:'';
  const kidRoles=['🔎 Cercatore · 10 anni','🧠 Decifratrice · 13 anni','🤝 Prova di squadra'];
  const navitems=DATA.missions.map((x,j)=>{let open=canOpen(j);return open?`<button data-mission="${j}" class="${i===j?'active':''} ${state.clues?.[j]?'done':''}" aria-label="Indizio ${j+1}" title="Indizio ${j+1}">${j+1}${state.clues?.[j]?'✓':''}</button>`:`<span class="chain-locked" title="Indizio ancora chiuso">🔒</span>`}).join('');
  const completedByDay=[3,8,13,17,18].map((mi,k)=>`<span class="chain-seal ${state.clues?.[mi]?'earned':''}" aria-label="Sigillo del giorno ${k+1}">${state.clues?.[mi]?DATA.secret[k]:'●'}</span>`).join('');
  return header('Il mistero della cartolina scomparsa','Una sola caccia al tesoro, da risolvere in due: ogni indovinello indica la tappa successiva. Il premio arriva alla fine del viaggio.')+
- `<div class="actions noprint" style="margin:10px 0 17px"><a class="btn mango" href="Caccia_al_tesoro_stampabile.pdf" download>🖨️ Schede in PDF · ${N} indizi</a></div>`+
+ `<div class="actions noprint" style="margin:10px 0 17px"><a class="btn mango" href="Caccia_al_tesoro_stampabile.pdf" download>🖨️ Schede in PDF · ${N} indizi</a><button type="button" class="btn outline reset-game-btn" data-reset-hunt="all">🔄 Ricomincia tutta la caccia da zero</button></div>`+
  `<section class="mission-shell"><span class="ribbon">🗝️ Operazione: la chiave di Parigi</span><h2>Ogni risposta apre una nuova tappa</h2><p>Una sola squadra, 19 tappe. Leggete la storia, osservate ciò che avete davanti e fate le tre prove insieme. Poi leggete l’indovinello e scegliete <b>una delle tre cartoline digitali A, B o C</b>: sono schede colorate con una piccola illustrazione, il nome e la descrizione di tre possibili mete. <b>Non sono fotografie da trovare in città.</b> La risposta si ricava dagli indizi scritti. Potete sbagliare e riprovare senza perdere punti. «Domani» significa che la prossima tappa sarà il giorno seguente.</p><div class="scoreline"><span class="score">${n} / ${N}</span><div class="bar"><div style="width:${pct}%"></div></div><span class="pill">Tappe sbloccate</span></div><div class="chain-seals"><b>Sigilli dei cinque giorni</b><div>${completedByDay}</div></div></section>`+
  `<div class="mission-nav chain-nav noprint">${navitems}</div>`+picker+
  `<article class="card mission"><div class="meta">Tappa ${i+1} di ${N} · ${E(d.weekday)} ${E(d.date)} · ${E(d.theme)}</div><h2>${E(m.title)}</h2><p class="muted">${E(m.short)}</p><div class="go"><b>📍 Siete qui:</b> ${E(s.title)}<br><small>${E(s.move)}</small></div>${storyBlock(s)}<div class="details"><p><b>✨ Curiosità:</b> ${E(s.fact)}</p><p><b>👀 Da osservare:</b> ${E(s.look)}</p></div>`+
@@ -173,6 +179,20 @@ function openMission(k){
  const top=document.querySelector('[data-mission-top]');
  if(top){top.scrollIntoView({block:'start',behavior:'smooth'});}
 }
+/* Ripristino selettivo dei dati del gioco: non cancella biglietti, visite o premio. */
+function resetHuntMission(k){
+ if(!Number.isInteger(k)||k<0||k>=DATA.missions.length)return;
+ for(const field of ['done','notes','clues','hints','tries']){
+  if(state[field]&&typeof state[field]==='object')delete state[field][k];
+ }
+ ui.tab='hunt';ui.mission=k;save();render();
+ const target=document.querySelector('[data-mission-top]');if(target)target.scrollIntoView({block:'start',behavior:'smooth'});
+}
+function resetHuntAll(){
+ for(const field of ['done','notes','clues','hints','tries'])state[field]={};
+ ui.tab='hunt';ui.mission=0;save();render();
+ const target=document.querySelector('[data-mission-top]');if(target)target.scrollIntoView({block:'start',behavior:'smooth'});
+}
 function render(){nav();$('#content').innerHTML=ui.tab==='days'?renderDays():ui.tab==='food'?renderFood():ui.tab==='hunt'?renderHunt():ui.tab==='tickets'?renderTickets():ui.tab==='metro'?renderMetro():renderReady();if(ui.tab==='tickets')updateTicketStatuses()}
 const navigate=(tab)=>{ui.tab=tab;render();window.scrollTo({top:Math.max(0,$('#content').getBoundingClientRect().top+window.scrollY-75),behavior:'smooth'})};
 async function forceLatest(){
@@ -184,7 +204,14 @@ async function forceLatest(){
  }catch(err){console.warn('Aggiornamento cache non completo:',err)}
  location.replace('./index.html?version=20261208-cartoline-v2&t='+Date.now());
 }
-document.addEventListener('click',e=>{let t=e.target.closest('button,a');if(!t)return;if('updateApp' in t.dataset){e.preventDefault();forceLatest()}else if(t.dataset.tab){navigate(t.dataset.tab)}else if('goTickets' in t.dataset){navigate('tickets')}else if('ticketOpen' in t.dataset){openLocalTicket(t.dataset.ticketOpen)}else if('ticketDelete' in t.dataset){let key=t.dataset.ticketDelete;if(confirm('Eliminare questo PDF salvato SOLO sul telefono?'))ticketDelete(key).then(updateTicketStatuses).catch(e=>alert(e.message))}else if('day' in t.dataset){ui.day=+t.dataset.day;render()}else if('foodday' in t.dataset){ui.foodDay=t.dataset.foodday;navigate('food')}else if('goMission' in t.dataset){openMission(Number(t.dataset.goMission))}else if('mission' in t.dataset){openMission(Number(t.dataset.mission))}else if('chainChoice' in t.dataset){
+document.addEventListener('click',e=>{let t=e.target.closest('button,a');if(!t)return;if('updateApp' in t.dataset){e.preventDefault();forceLatest()}else if('resetHunt' in t.dataset){
+  e.preventDefault();
+  if(confirm('Azzerare TUTTE le 19 missioni, comprese risposte, spunte e sigilli di prova? La guida, i biglietti e le visite non verranno modificati.'))resetHuntAll();
+ }else if('resetMission' in t.dataset){
+  e.preventDefault();
+  const i=Number(t.dataset.resetMission);
+  if(Number.isInteger(i)&&i>=0&&i<DATA.missions.length&&confirm('Rifare questa tappa? Si cancelleranno soltanto le risposte e la spunta della missione '+(i+1)+'. Le altre missioni non verranno modificate.'))resetHuntMission(i);
+ }else if(t.dataset.tab){navigate(t.dataset.tab)}else if('goTickets' in t.dataset){navigate('tickets')}else if('ticketOpen' in t.dataset){openLocalTicket(t.dataset.ticketOpen)}else if('ticketDelete' in t.dataset){let key=t.dataset.ticketDelete;if(confirm('Eliminare questo PDF salvato SOLO sul telefono?'))ticketDelete(key).then(updateTicketStatuses).catch(e=>alert(e.message))}else if('day' in t.dataset){ui.day=+t.dataset.day;render()}else if('foodday' in t.dataset){ui.foodDay=t.dataset.foodday;navigate('food')}else if('goMission' in t.dataset){openMission(Number(t.dataset.goMission))}else if('mission' in t.dataset){openMission(Number(t.dataset.mission))}else if('chainChoice' in t.dataset){
  const [i,j]=t.dataset.chainChoice.split(':').map(Number),m=DATA.missions[i],feedback=document.querySelector('.chain-feedback');
  if(i!==ui.mission||!m)return;
  if(j===m.correctChoice){state.clues??={};state.clues[i]=true;save();render();}
