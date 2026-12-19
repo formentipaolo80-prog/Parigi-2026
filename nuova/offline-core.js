@@ -50,7 +50,11 @@ function route(g,from,to){
  let u=end.id,segments=[];while(u!==start.id){const e=prev.get(u);if(!e)return {error:'Percorso incompleto'};segments.push({from:g.nodes.get(e.from),to:g.nodes.get(u),name:e.name,len:e.len});u=e.from;}segments.reverse();
  const track=[g.nodes.get(start.id),...segments.map(s=>s.to)],distance=segments.reduce((n,s)=>n+s.len,0),steps=[];
  function bearing(s){return (Math.atan2((s.to[1]-s.from[1])*73170,(s.to[0]-s.from[0])*111195)*180/Math.PI+360)%360;}
- for(const s of segments){const last=steps[steps.length-1],deg=bearing(s);if(last&&last.name===s.name){last.len+=s.len;last.to=s.to;}else steps.push({name:s.name,len:s.len,dir:['N','NE','E','SE','S','SO','O','NO'][Math.round(deg/45)%8],from:s.from,to:s.to});}
+ const direction=deg=>['N','NE','E','SE','S','SO','O','NO'][Math.round(deg/45)%8];
+ const angle=(a,b)=>Math.abs((a-b+540)%360-180);
+ for(const s of segments){const last=steps[steps.length-1],deg=bearing(s);const sharp=last&&last.len>=18&&s.len>=8&&angle(bearing(last),deg)>=55;
+ if(last&&last.name===s.name&&!sharp){last.len+=s.len;last.to=s.to;last.dir=direction(bearing(last));}
+ else steps.push({name:s.name,len:s.len,dir:direction(deg),from:s.from,to:s.to});}
  return {track,distance,steps,startGap:start.dist,endGap:end.dist};
 }
 root.ParisCore={BOUNDS,TILES,meters,inBounds,normalize,graph,nearest,route,walkable};
