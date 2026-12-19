@@ -11,3 +11,7 @@ Caricare tutti i file della cartella sul repository GitHub Pages (root), sostitu
 ## Caccia al tesoro
 
 Un solo percorso per entrambi: enigmi in sequenza che rivelano il luogo successivo, cinque sigilli dei giorni e premio all'ultima tappa. Le soluzioni degli adulti sono in un PDF separato, che non viene pubblicato.
+
+## Mappe offline (19/12/2026)
+Aprire Mappe offline su Wi-Fi e scaricare le nove zone una alla volta. I dati vettoriali delle strade OpenStreetMap (ODbL, non tiles) vengono salvati in IndexedDB e utilizzati sul dispositivo da un algoritmo A*. La mappa dei luoghi e la guida dei trasporti sono già incluse anche senza il download stradale. Il percorso calcolato è orientativo: nessun traffico, modifiche del servizio o chiusure in tempo reale. Le coordinate dei segnaposto sono orientative; geocodifica civici via API IGN come passaggio opzionale. Conservare il PDF metro RATP e un navigatore offline dedicato come riserva. Provare in modalità aereo prima della partenza.
+Il service worker precachea i file della guida e mantiene la mappa in un database separato.
