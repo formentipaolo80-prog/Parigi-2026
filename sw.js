@@ -1,4 +1,4 @@
-const CACHE='parigi-famiglia-2026-v18-percorsi';
+const CACHE='parigi-famiglia-2026-v19-percorsi';
 const PHOTO_CACHE='parigi-2026-foto-v15';
 const FILES=['./','./index.html','./trasporti.html','./manifest.webmanifest','./icona.svg','./icona-192.png','./icona-512.png','./Caccia_al_tesoro_stampabile.pdf','./aggiorna.html','./mappe.html','./offline-data.js','./offline-core.js','./offline-ui.js','./percorsi.html','./percorsi-data.js','./percorsi-map-1.js','./percorsi-map-2.js','./percorsi-ui.js'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
