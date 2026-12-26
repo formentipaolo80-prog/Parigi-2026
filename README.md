@@ -24,3 +24,6 @@ Partenze consigliate dall’alloggio: 27 ore 9:00; 28 ore 9:30; 29 ore 9:00–9:
 
 ## Pasti e asporto (26/12/2026)
 Ogni giornata include colazione, pranzo, cena e, quando utile, merenda, con prima scelta, alternativa, orari indicativi, destinazioni e opzioni tradizionali per il resto della famiglia. Orari festivi e possibilità di asporto non confermate sono espressamente segnalati. Nuovi locali non geocodificati: indirizzo salvato offline, navigazione online. Non sono state modificate prenotazioni, indizi, progressi o ordine delle attrazioni.
+
+## Pasti all’interno dell’itinerario (26/12/2026)
+Colazioni, pranzi, merende e cene sono intercalati cronologicamente tra le attrazioni. I pasti che coincidono con una tappa già prevista compaiono direttamente in quella scheda, evitando duplicati. La sezione Mangiare conserva il riepilogo. Nessuna modifica alle prenotazioni, agli indizi, ai percorsi o agli identificativi delle tappe.
