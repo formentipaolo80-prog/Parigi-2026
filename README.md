@@ -21,3 +21,6 @@ Il service worker precachea i file della guida e mantiene la mappa in un databas
 
 ## Aggiornamento orari 26/12/2026
 Partenze consigliate dall’alloggio: 27 ore 9:00; 28 ore 9:30; 29 ore 9:00–9:15; 30 ore 9:30–10:00. Nuove fasce proposte per Sainte-Chapelle e Panthéon, tappe libere più brevi e orari vincolanti distinti dagli indicativi. Louvre (28 alle 12:00), Torre Eiffel (29 alle 16:30), imbarco desiderato alle 14:00 e ritorno in treno restano invariati. Nessun nuovo biglietto acquistato. Ordine delle tappe, indizi, itinerario e geometrie offline invariati; aggiornate entrambe le versioni della guida.
+
+## Pasti e asporto (26/12/2026)
+Ogni giornata include colazione, pranzo, cena e, quando utile, merenda, con prima scelta, alternativa, orari indicativi, destinazioni e opzioni tradizionali per il resto della famiglia. Orari festivi e possibilità di asporto non confermate sono espressamente segnalati. Nuovi locali non geocodificati: indirizzo salvato offline, navigazione online. Non sono state modificate prenotazioni, indizi, progressi o ordine delle attrazioni.
