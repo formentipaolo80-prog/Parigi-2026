@@ -2,13 +2,13 @@
 (()=>{
 const D=window.PARIS_ROUTES, roads=window.PARIS_ROADS, $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), get=id=>D.places[id], nm=id=>get(id)?.name||id;
 let q=new URLSearchParams(location.search), day=Math.max(0,Math.min(4,Number(q.get('day'))||0)), stage=q.has('stage')?Number(q.get('stage')):0, watchers=[],mapSerial=0;
-const colors={'1':'#d6a900','4':'#a71e8e','8':'#b37bac','9':'#8c8a05','12':'#008859','14':'#663799'};
+const colors={'RER A':'#e4222b','1':'#d6a900','4':'#a71e8e','8':'#b37bac','9':'#8c8a05','12':'#008859','14':'#663799'};
 const dist=x=>x>=1000?(x/1000).toLocaleString('it-IT',{maximumFractionDigits:2})+' km':x+' m',mins=x=>Math.max(1,Math.round(x/60))+' min';
 const walk=(a,b)=>D.routes[a+'~'+b];
 const legsFor=s=>s.metro||[{walk:[s.from,s.to]}];
 const onlineRoute=(from,to,mode)=>'https://www.google.com/maps/dir/?'+new URLSearchParams({api:'1',origin:(get(from).address||nm(from)).split(' · ')[0],destination:(get(to).address||nm(to)).split(' · ')[0],travelmode:mode}).toString();
 const onlineLink=(from,to,mode,label)=>'<a class="online-route" href="'+esc(onlineRoute(from,to,mode))+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>';
-const timeFor=s=>s.to==='home'&&day<4&&s.from!=='train'?'Rientro all’alloggio':D.days[day].stops.find(x=>x.id===s.to)?.time||'Rientro';
+const timeFor=s=>s.time|| (s.to==='home'&&day<4&&s.from!=='train'?'Rientro all’alloggio':D.days[day].stops.find(x=>x.id===s.to)?.time||'Rientro');
 function detail(s,i){
  const legs=legsFor(s), target=get(s.to), hasMetro=legs.some(x=>x.line), time=timeFor(s);
  let html='<div class="meta"><b>Destinazione:</b> '+esc(target.address||target.name)+(time?' · '+esc(time):'')+'</div><div class="route-options"><span class="offline-label">🗺️ Percorso offline qui sotto</span>'+onlineLink(s.from,s.to,hasMetro?'transit':'walking','🌐 Apri percorso online (Google Maps) ↗')+'</div>';
@@ -16,10 +16,10 @@ function detail(s,i){
   if(l.walk){const [a,b]=l.walk, r=walk(a,b), id='m'+(mapSerial++);
    if(!r)continue;
    html+='<div class="leg"><div class="leg-title"><span>🚶 '+esc(nm(a))+' → '+esc(nm(b))+'</span><span>'+dist(r.meters)+' · ≈ '+mins(r.seconds)+'</span></div><div class="mapwrap"><canvas id="'+id+'" data-route="'+esc(a+'~'+b)+'" aria-label="Mappa del percorso pedonale"></canvas><div class="tools"><button data-map="'+id+'" data-op="in" aria-label="Ingrandisci">+</button><button data-map="'+id+'" data-op="out" aria-label="Riduci">−</button><button data-map="'+id+'" data-op="fit" aria-label="Mostra intero tragitto">⌖</button></div></div><div class="maplegend"><span><i class="legendpin">A</i> Partenza</span><span><i class="legendpin end">B</i> Arrivo</span><span><i class="legendline"></i> Percorso</span></div><div class="gpsbar"><button data-map="'+id+'" data-op="gps">📍 Mostra dove sono</button><span id="'+id+'gps">GPS facoltativo</span></div>'+(l.note?'<div class="note">'+esc(l.note)+'</div>':'')+(hasMetro?'<div class="segment-link">'+onlineLink(a,b,'walking','🌐 Apri questa tratta a piedi online ↗')+'</div>':'')+'<details class="directions" open><summary>Indicazioni passo per passo</summary><ol>'+r.instructions.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol></details></div>';
-  } else if(l.line){html+='<div class="leg"><div class="leg-title"><span>🚇 Metro '+esc(l.line)+'</span><span>'+((li>0&&legs[li-1].line)?'Cambio linea':'Salire in metro')+'</span></div><div class="metro"><div class="line" style="background:'+ (colors[l.line]||'#315bb7')+'">'+esc(l.line)+'</div><div><p><b>Partenza:</b> '+esc(nm(l.from))+'</p><p><b>Direzione:</b> '+esc(l.direction)+'</p><p><b>Scendere a:</b> '+esc(nm(l.to))+'</p></div></div></div>'}
+  } else if(l.line){html+='<div class="leg"><div class="leg-title"><span>🚇 '+esc(l.line.startsWith('RER')?l.line:'Metro '+l.line)+'</span><span>'+((li>0&&legs[li-1].line)?'Cambio linea':'Salire sul mezzo')+'</span></div><div class="metro"><div class="line" style="background:'+ (colors[l.line]||'#315bb7')+'">'+esc(l.line)+'</div><div><p><b>Partenza:</b> '+esc(nm(l.from))+'</p><p><b>Direzione:</b> '+esc(l.direction)+'</p><p><b>Scendere a:</b> '+esc(nm(l.to))+'</p></div></div></div>'}
   else html+='<div class="leg note"><p>'+esc(l.note)+'</p></div>';
  }
- if(hasMetro)html+='<p class="hint">Controlla i cartelli della linea e del capolinea in stazione. Il percorso a piedi è già salvato per l’inizio e la fine del tragitto.</p>';
+ if(hasMetro)html+='<p class="hint">Controlla i cartelli della linea e del capolinea in stazione. Mappe pedonali e indicazioni testuali sono salvate quando disponibili; per i passaggi in stazione seguite i cartelli.</p>';
  html+='<div class="stage-actions">'+(i>0?'<button data-stage="'+(i-1)+'">← Precedente</button>':'')+(i<D.spec[day].length-1?'<button class="next" data-stage="'+(i+1)+'">Successivo →</button>':'')+'</div>';return html;
 }
 function render(scroll=false){
@@ -27,7 +27,7 @@ function render(scroll=false){
  $('#days').innerHTML=D.days.map((d,i)=>'<button data-day="'+i+'" class="'+(i===day?'active':'')+'" aria-pressed="'+(i===day)+'">'+(26+i)+' dic<span>'+esc(d.name.split(' ')[0])+'</span></button>').join('');
  const arr=D.spec[day];stage=Math.max(-1,Math.min(arr.length-1,Number.isInteger(stage)?stage:0));
  $('#dayTitle').innerHTML='<h2>'+esc(D.days[day].name)+' · '+esc(D.days[day].theme)+'</h2><p>'+arr.length+' tragitti già salvati · scegli quello che devi fare ora</p>';
- $('#stages').innerHTML=arr.map((s,i)=>{const ls=legsFor(s), ws=ls.filter(l=>l.walk).map(l=>walk(...l.walk)).filter(Boolean), m=ls.filter(l=>l.line);const desc=m.length?'Metro '+m.map(l=>l.line).join(' → ')+' + a piedi':dist(ws.reduce((a,r)=>a+r.meters,0))+' · ≈ '+mins(ws.reduce((a,r)=>a+r.seconds,0))+' a piedi';
+ $('#stages').innerHTML=arr.map((s,i)=>{const ls=legsFor(s), ws=ls.filter(l=>l.walk).map(l=>walk(...l.walk)).filter(Boolean), m=ls.filter(l=>l.line);const desc=m.length?m.map(l=>l.line.startsWith('RER')?l.line:'Metro '+l.line).join(' → ')+' + a piedi':ws.length?dist(ws.reduce((a,r)=>a+r.meters,0))+' · ≈ '+mins(ws.reduce((a,r)=>a+r.seconds,0))+' a piedi':'A piedi · indicazioni salvate';
  return '<article class="stage" id="stage-'+i+'"><button class="stage-head" data-stage="'+i+'" aria-expanded="'+(i===stage)+'"><span class="num">'+(i+1)+'</span><span class="stage-name"><strong>'+esc(nm(s.from))+' → '+esc(nm(s.to))+'</strong><small>'+esc(desc)+'</small></span><span class="chev">'+(i===stage?'⌃':'⌄')+'</span></button>'+(i===stage?'<div class="body">'+detail(s,i)+'</div>':'')+'</article>'}).join('');
  document.querySelectorAll('canvas[data-route]').forEach(initMap);
  if(scroll&&stage>=0)requestAnimationFrame(()=>$('#stage-'+stage)?.scrollIntoView({behavior:'smooth',block:'start'}));
