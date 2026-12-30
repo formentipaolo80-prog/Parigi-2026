@@ -27,3 +27,6 @@ Ogni giornata include colazione, pranzo, cena e, quando utile, merenda, con prim
 
 ## Pasti all’interno dell’itinerario (26/12/2026)
 Colazioni, pranzi, merende e cene sono intercalati cronologicamente tra le attrazioni. I pasti che coincidono con una tappa già prevista compaiono direttamente in quella scheda, evitando duplicati. La sezione Mangiare conserva il riepilogo. Nessuna modifica alle prenotazioni, agli indizi, ai percorsi o agli identificativi delle tappe.
+
+## Aggiornamento 30/12/2026
+Ultima mattinata nel Quartiere Latino: Shakespeare and Company, Luxembourg, pranzo Copains Panthéon, Contrescarpe/rue Mouffetard, Arènes de Lutèce, Grande Mosquée e Jardin des Plantes facoltativo. Deposito bagagli Gare de Lyon, rientro entro 14:15, treno 15:26. Meteo e alternative a piedi, bus 63 o métro. Percorsi pedonali salvati, entrambe le versioni aggiornate; progressi caccia al tesoro e biglietti privati conservati. Rimossi dalle spunte solo i passaggi non più in programma del 30/12, con conservazione del check-out, deposito e rientro.
